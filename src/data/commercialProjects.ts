@@ -30,7 +30,7 @@ export const commercialProjects: CommercialProject[] = [
     category: 'Clínica & Saúde',
     description: 'Plataforma web focada em autoridade médica e captação de pacientes para procedimentos de Implantes, Prótese Protocolo e Ortodontia Estética (Dra. Isabela Buzetto).',
     impact: 'Aumento expressivo em pré-agendamentos via WhatsApp e nota 5.0 no Google com mais de 180 avaliações integradas.',
-    stack: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'Elementor / WP API'],
+    stack: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript', 'SEO'],
     url: 'https://clinica-ioral.vercel.app/',
     liveStatus: 'Ao Vivo',
     featured: true,
@@ -47,7 +47,7 @@ export const commercialProjects: CommercialProject[] = [
     category: 'Estética & Beleza',
     description: 'Landing page editorial e sofisticada desenvolvida para a única médica Embaixadora V-Lift na região de Ribeirão Preto. Foco em estética médica natural, rejuvenescimento e dermatoscopia.',
     impact: 'Posicionou a clínica no segmento premium no Jardim Botânico, elevando a percepção de valor dos tratamentos V-Lift.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Lovable', 'Vite'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'UI/UX'],
     url: 'https://dra-fernanda-simoes.vercel.app',
     liveStatus: 'Ao Vivo',
     featured: true,
@@ -81,7 +81,7 @@ export const commercialProjects: CommercialProject[] = [
     category: 'Clínica & Saúde',
     description: 'Website responsivo e acessível para especialista em pé diabético, laserterapia e podologia clínica com modalidade Home Care em Ribeirão Preto e região.',
     impact: 'Facilitou a captação de agendamentos domiciliares para pacientes idosos e com mobilidade reduzida.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Lovable', 'Lucide Icons'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Acessibilidade WCAG'],
     url: 'https://podologajanete.com.br',
     liveStatus: 'Ao Vivo',
     featured: false,
@@ -98,7 +98,7 @@ export const commercialProjects: CommercialProject[] = [
     category: 'Clínica & Saúde',
     description: 'Interface web moderna em tom escuro dourado para clínica especializada em odontologia digital com laboratório cerâmico exclusivo no Jardim Irajá.',
     impact: 'Destaque para o diferencial produtivo da clínica (entregas em 15 dias) e captação de pacientes premium.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Dark Mode Native'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Dark Theme'],
     url: 'https://aodclinica.vercel.app',
     liveStatus: 'Ao Vivo',
     featured: false,
@@ -115,12 +115,12 @@ export const commercialProjects: CommercialProject[] = [
     category: 'Estética & Beleza',
     description: 'Plataforma web focada em experiência sensorial, apresentando rituais de drenagem linfática, limpeza profunda e rejuvenescimento facial.',
     impact: 'Construção de marca forte e consistente para captação de clientes de estética corporal e facial.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Lovable', 'Framer Motion'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'UI/UX'],
     url: 'https://espaco-ana-rodrigues.vercel.app',
     liveStatus: 'Ao Vivo',
     featured: false,
     highlights: [
-      'Ambiente escuro orgânico com micro-animações de presença',
+      'Ambiente orgânico com micro-animações de presença',
       'Curadoria visual em galeria de atmosfera do espaço',
       'Agendamento rápido por ritual escolhido'
     ]
@@ -148,27 +148,18 @@ export const commercialProjects: CommercialProject[] = [
 // Business Logic & Domain Selectors
 // ==========================================
 
-/**
- * Retorna os projetos em destaque principal (featured: true).
- */
 export const getFeaturedProjects = (
   projects: CommercialProject[] = commercialProjects
 ): CommercialProject[] => {
   return projects.filter((p) => p.featured === true);
 };
 
-/**
- * Retorna os outros projetos comerciais (featured: false).
- */
 export const getNonFeaturedProjects = (
   projects: CommercialProject[] = commercialProjects
 ): CommercialProject[] => {
   return projects.filter((p) => !p.featured);
 };
 
-/**
- * Retorna as categorias únicas presentes nos projetos cadastrados.
- */
 export const getAvailableCategories = (
   projects: CommercialProject[] = commercialProjects
 ): CommercialCategory[] => {
@@ -176,9 +167,6 @@ export const getAvailableCategories = (
   return unique as CommercialCategory[];
 };
 
-/**
- * Filtra projetos por categoria ou retorna todos.
- */
 export const filterProjectsByCategory = (
   category: string,
   projects: CommercialProject[] = commercialProjects
@@ -187,9 +175,6 @@ export const filterProjectsByCategory = (
   return projects.filter((p) => p.category === category);
 };
 
-/**
- * Retorna contagem de projetos por categoria para exibição de badges.
- */
 export const getCategoryCounts = (
   projects: CommercialProject[] = commercialProjects
 ): Record<string, number> => {

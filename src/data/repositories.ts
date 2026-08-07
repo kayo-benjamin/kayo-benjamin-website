@@ -182,9 +182,10 @@ export const getAvailableLanguages = (): string[] => {
 
 export const contactInfo = {
   name: 'Kayo Vinícius Amaro Benjamin',
-  role: 'Desenvolvedor Web & Estudante de ADS',
+  role: 'Desenvolvedor Web & Engenharia de Software',
   location: 'Ribeirão Preto — SP',
-  education: 'Análise e Desenvolvimento de Sistemas (UNIP)',
+  education: 'Graduado em ADS (UNIP) · Técnico em Informática',
+  formation: 'Formado em Análise e Desenvolvimento de Sistemas (UNIP) e Técnico em Informática Profissionalizante',
   whatsapp: '(16) 99600-4240',
   whatsappRaw: '5516996004240',
   email: 'kayo.vinicius034@gmail.com',

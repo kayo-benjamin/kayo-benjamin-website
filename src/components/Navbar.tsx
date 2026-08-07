@@ -3,7 +3,11 @@ import { Menu, X, ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { contactInfo } from '../data/repositories';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onOpenAllProjects?: () => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

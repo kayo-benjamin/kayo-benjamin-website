@@ -10,10 +10,10 @@ export const About: React.FC = () => {
     { name: 'C# / .NET', category: 'Backend', level: 'Intermediário+' },
     { name: 'Java', category: 'Backend', level: 'Intermediário+' },
     { name: 'Python', category: 'Backend/Scripts', level: 'Intermediário+' },
-    { name: 'C & Algoritmos', category: 'Fundamentos', level: 'Acadêmico' },
+    { name: 'C & Algoritmos', category: 'Fundamentos', level: 'Sólido' },
     { name: 'PostgreSQL / SQL', category: 'Database', level: 'Avançado' },
     { name: 'Git & GitHub', category: 'DevOps', level: 'Avançado' },
-    { name: 'Claude & ChatGPT', category: 'IA & Produtividade', level: 'Avançado' },
+    { name: 'Claude & AutoGPT', category: 'IA & Produtividade', level: 'Avançado' },
   ];
 
   return (
@@ -34,13 +34,13 @@ export const About: React.FC = () => {
 
             <div className="space-y-3.5 text-zinc-600 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
               <p>
-                Sou <strong className="text-zinc-950 font-semibold">{contactInfo.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{contactInfo.location}</span> e estudante de <strong className="text-zinc-950 font-semibold">{contactInfo.education}</strong>.
+                Sou <strong className="text-zinc-950 font-semibold">{contactInfo.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{contactInfo.location}</span>, graduado em <strong className="text-zinc-950 font-semibold">Análise e Desenvolvimento de Sistemas (UNIP)</strong> e formado em <strong className="text-zinc-950 font-semibold">Técnico em Informática Profissionalizante</strong>.
               </p>
               <p>
-                Minha atuação combina dois pilares fundamentais: a <strong className="text-zinc-950">agilidade de entrega comercial</strong> para pequenas e médias empresas (clínicas odontológicas, dermatologia, podologia e restaurantes) com o <strong className="text-zinc-950">rigor técnico acadêmico</strong> construído em linguagens consolidadas.
+                Minha atuação combina dois pilares fundamentais: a <strong className="text-zinc-950">agilidade de entrega comercial</strong> para pequenas e médias empresas (clínicas odontológicas, dermatologia, podologia e restaurantes) com o <strong className="text-zinc-950">rigor técnico</strong> construído em linguagens consolidadas.
               </p>
               <p>
-                Utilizo fluxos modernos de produtividade com IA (<strong className="text-zinc-950">Claude, ChatGPT e Codex</strong>) em conjunto com arquitetura robusta no backend em <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C#</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Java</span> e <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Python</span> e modelagem relacional em SQL.
+                Utilizo fluxos modernos de produtividade com IA (<strong className="text-zinc-950">Claude, AutoGPT e Codex</strong>) em conjunto com arquitetura robusta no backend em <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C#</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Java</span> e <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Python</span> e modelagem relacional em SQL.
               </p>
             </div>
 
@@ -95,7 +95,7 @@ export const About: React.FC = () => {
 
               <div className="mt-4 pt-3 border-t border-zinc-200 text-center">
                 <p className="text-[11px] text-zinc-500">
-                  Formação técnica em Análise e Desenvolvimento de Sistemas (UNIP).
+                  Formação em ADS (UNIP) e Técnico em Informática Profissionalizante.
                 </p>
               </div>
             </div>
