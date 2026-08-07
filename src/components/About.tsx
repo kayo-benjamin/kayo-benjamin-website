@@ -4,16 +4,15 @@ import { contactInfo } from '../data/repositories';
 
 export const About: React.FC = () => {
   const techStack = [
-    { name: 'React 19 / Next.js', category: 'Frontend', level: 'Avançado' },
-    { name: 'TypeScript / JS', category: 'Fullstack', level: 'Avançado' },
-    { name: 'Tailwind CSS', category: 'Styling', level: 'Avançado' },
+
     { name: 'C# / .NET', category: 'Backend', level: 'Intermediário+' },
     { name: 'Java', category: 'Backend', level: 'Intermediário+' },
-    { name: 'Python', category: 'Backend/Scripts', level: 'Intermediário+' },
-    { name: 'C & Algoritmos', category: 'Fundamentos', level: 'Sólido' },
+    { name: 'Python', category: 'Backend', level: 'Intermediário+' },
+    { name: 'C & Algoritmos', category: 'Fundamentos', level: 'Acadêmico' },
     { name: 'PostgreSQL / SQL', category: 'Database', level: 'Avançado' },
+    { name: 'CI/CD', category: 'DevOps', level: 'Intermediário' },
     { name: 'Git & GitHub', category: 'DevOps', level: 'Avançado' },
-    { name: 'Claude & AutoGPT', category: 'IA & Produtividade', level: 'Avançado' },
+    { name: 'Claude & Codex', category: 'IA & Produtividade', level: 'Avançado' },
   ];
 
   return (
@@ -24,7 +23,7 @@ export const About: React.FC = () => {
           <div className="lg:col-span-7 space-y-5 sm:space-y-6">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-mono font-semibold uppercase tracking-wider">
               <BookOpen className="w-3.5 h-3.5" />
-              <span>Sobre o Desenvolvedor</span>
+              <span>Sobre mim</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-zinc-950 tracking-tight leading-tight">
@@ -34,13 +33,13 @@ export const About: React.FC = () => {
 
             <div className="space-y-3.5 text-zinc-600 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
               <p>
-                Sou <strong className="text-zinc-950 font-semibold">{contactInfo.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{contactInfo.location}</span>, graduado em <strong className="text-zinc-950 font-semibold">Análise e Desenvolvimento de Sistemas (UNIP)</strong> e formado em <strong className="text-zinc-950 font-semibold">Técnico em Informática Profissionalizante</strong>.
+                Sou <strong className="text-zinc-950 font-semibold">{contactInfo.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{contactInfo.location}</span> e estudante de <strong className="text-zinc-950 font-semibold">{contactInfo.education}</strong>.
               </p>
               <p>
-                Minha atuação combina dois pilares fundamentais: a <strong className="text-zinc-950">agilidade de entrega comercial</strong> para pequenas e médias empresas (clínicas odontológicas, dermatologia, podologia e restaurantes) com o <strong className="text-zinc-950">rigor técnico</strong> construído em linguagens consolidadas.
+                Minha atuação combina dois pilares fundamentais: a <strong className="text-zinc-950">agilidade de entrega comercial</strong> para pequenas e médias empresas (clínicas odontológicas, dermatologia, podologia e restaurantes) com o <strong className="text-zinc-950">rigor técnico acadêmico</strong> construído em linguagens consolidadas.
               </p>
               <p>
-                Utilizo fluxos modernos de produtividade com IA (<strong className="text-zinc-950">Claude, AutoGPT e Codex</strong>) em conjunto com arquitetura robusta no backend em <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C#</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Java</span> e <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Python</span> e modelagem relacional em SQL.
+                Utilizo fluxos modernos de produtividade com IA (<strong className="text-zinc-950">Claude, Antigravity e Codex</strong>) em conjunto com arquitetura robusta no backend em <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">C#</span>, <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Java</span> e <span className="text-zinc-950 font-mono text-xs bg-zinc-100 px-1.5 py-0.5 rounded border border-zinc-200">Python</span> e modelagem relacional em SQL.
               </p>
             </div>
 
@@ -95,7 +94,7 @@ export const About: React.FC = () => {
 
               <div className="mt-4 pt-3 border-t border-zinc-200 text-center">
                 <p className="text-[11px] text-zinc-500">
-                  Formação em ADS (UNIP) e Técnico em Informática Profissionalizante.
+                  Formação técnica em Análise e Desenvolvimento de Sistemas (UNIP).
                 </p>
               </div>
             </div>
