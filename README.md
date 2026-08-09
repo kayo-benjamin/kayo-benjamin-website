@@ -1,32 +1,49 @@
-# React + TypeScript + Vite
+# Portfólio Kayo Benjamin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portfólio profissional full-stack construído com React, TypeScript, Vite e Vercel Functions. A interface consome uma API própria; catálogo, filtros de domínio, validação e entrega de contatos ficam no backend.
 
-Currently, two official plugins are available:
+## Arquitetura
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `src/components`: apresentação e interação de UI.
+- `src/services` e `src/hooks`: cliente HTTP e estado de carregamento.
+- `src/shared`: contratos serializáveis compartilhados entre cliente e servidor.
+- `src/server`: regras de catálogo, validação de contato, controladores e adaptador de desenvolvimento local.
+- `api`: adaptadores Vercel Functions para `/api/portfolio`, `/api/projects`, `/api/repositories`, `/api/contact` e `/api/health`.
 
-## React Compiler
+## Desenvolvimento
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+Copy-Item .env.example .env.local
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+O Vite também disponibiliza a API localmente, então frontend e backend funcionam em `http://localhost:5173` sem serviço externo.
+
+## Variáveis de ambiente
+
+| Variável | Onde usar | Finalidade |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Vercel e local | URL canônica usada por canonical, Open Graph e JSON-LD. |
+| `CONTACT_WEBHOOK_URL` | Somente servidor | Endpoint do provedor que recebe contatos. |
+| `CONTACT_WEBHOOK_SECRET` | Somente servidor | Token Bearer opcional do webhook. |
+| `ALLOWED_ORIGINS` | Somente servidor | Lista opcional, separada por vírgulas, de origens aceitas pelo formulário. |
+
+Sem `CONTACT_WEBHOOK_URL`, a API responde explicitamente que o envio está indisponível; ela nunca confirma uma mensagem que não foi entregue.
+
+## Qualidade
+
+```bash
+npm run lint
+npm run test
+npm run build
+npm run check
+```
+
+## Deploy na Vercel
+
+1. Importe o repositório na Vercel.
+2. Defina `VITE_SITE_URL` com o domínio de produção e configure os segredos do webhook nos ambientes necessários.
+3. Use `npm run check` como comando de verificação antes do deploy.
+
+O `vercel.json` aplica cabeçalhos de segurança e a versão de Node é fixada em `24.x` no `package.json`.

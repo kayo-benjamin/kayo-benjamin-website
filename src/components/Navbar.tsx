@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, ChevronRight } from 'lucide-react';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { contactInfo } from '../data/repositories';
+import type { Profile } from '../shared/portfolio';
 
 interface NavbarProps {
-  onOpenAllProjects?: () => void;
+  profile: Profile;
 }
 
-export const Navbar: React.FC<NavbarProps> = () => {
+export const Navbar: React.FC<NavbarProps> = ({ profile }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -73,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {/* Desktop Action CTA */}
         <div className="hidden sm:flex items-center gap-3 shrink-0">
           <a
-            href={`https://wa.me/${contactInfo.whatsappRaw}?text=Ol%C3%A1%20Kayo%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.`}
+            href={`https://wa.me/${profile.whatsappRaw}?text=Ol%C3%A1%20Kayo%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-zinc-950 hover:bg-zinc-800 text-white px-4.5 py-2.5 rounded-full text-xs font-bold shadow-sm hover:scale-[1.02] active:scale-95 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-zinc-900"
@@ -112,7 +112,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
             ))}
             <div className="pt-3 border-t border-zinc-200">
               <a
-                href={`https://wa.me/${contactInfo.whatsappRaw}?text=Ol%C3%A1%20Kayo%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.`}
+                href={`https://wa.me/${profile.whatsappRaw}?text=Ol%C3%A1%20Kayo%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}

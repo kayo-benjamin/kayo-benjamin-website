@@ -1,8 +1,12 @@
 import React from 'react';
 import { BookOpen, Terminal, CheckCircle2 } from 'lucide-react';
-import { contactInfo } from '../data/repositories';
+import type { Profile } from '../shared/portfolio';
 
-export const About: React.FC = () => {
+interface AboutProps {
+  profile: Profile;
+}
+
+export const About: React.FC<AboutProps> = ({ profile }) => {
   const techStack = [
 
     { name: 'C# / .NET', category: 'Backend', level: 'Intermediário+' },
@@ -16,7 +20,7 @@ export const About: React.FC = () => {
   ];
 
   return (
-    <section id="sobre" className="py-14 sm:py-20 relative bg-white border-b border-zinc-200">
+    <section id="sobre" className="scroll-mt-24 py-14 sm:py-20 relative bg-white border-b border-zinc-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Narrative Column */}
@@ -33,7 +37,7 @@ export const About: React.FC = () => {
 
             <div className="space-y-3.5 text-zinc-600 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
               <p>
-                Sou <strong className="text-zinc-950 font-semibold">{contactInfo.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{contactInfo.location}</span> e estudante de <strong className="text-zinc-950 font-semibold">{contactInfo.education}</strong>.
+                Sou <strong className="text-zinc-950 font-semibold">{profile.name}</strong>, desenvolvedor baseado em <span className="text-zinc-950 font-semibold">{profile.location}</span> e estudante de <strong className="text-zinc-950 font-semibold">{profile.education}</strong>.
               </p>
               <p>
                 Minha atuação combina dois pilares fundamentais: a <strong className="text-zinc-950">agilidade de entrega comercial</strong> para pequenas e médias empresas (clínicas odontológicas, dermatologia, podologia e restaurantes) com o <strong className="text-zinc-950">rigor técnico acadêmico</strong> construído em linguagens consolidadas.

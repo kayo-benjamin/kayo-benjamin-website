@@ -1,22 +1,11 @@
+import type { Profile, Repository } from '../shared/portfolio.js';
+
 /**
  * Domain Layer: Repositories & Academic Foundations Data
  * 
  * Contratos de dados, repositórios de código aberto e funções seletoras
  * para projetos acadêmicos (UNIP) e fundamentos em Engenharia de Software.
  */
-
-export interface Repository {
-  id: string;
-  name: string;
-  language: 'C' | 'C#' | 'Java' | 'Python' | string;
-  group: 'A' | 'B'; // A = Multidisciplinar/Equipe, B = Fundamentos
-  description: string;
-  academicContext?: string;
-  url: string;
-  isPrivate?: boolean;
-  tags: string[];
-  stars?: number;
-}
 
 export const featuredRepositories: Repository[] = [
   {
@@ -180,7 +169,7 @@ export const getAvailableLanguages = (): string[] => {
   return ['Todos', ...languages];
 };
 
-export const contactInfo = {
+export const contactInfo: Profile = {
   name: 'Kayo Vinícius Amaro Benjamin',
   role: 'Desenvolvedor Web & Engenharia de Software',
   location: 'Ribeirão Preto — SP',

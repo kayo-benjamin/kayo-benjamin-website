@@ -1,21 +1,19 @@
 import React, { useMemo } from 'react';
 import { Sparkles, Star, Layers, ArrowRight } from 'lucide-react';
-import {
-  commercialProjects,
-  getFeaturedProjects
-} from '../data/commercialProjects';
+import type { CommercialProject } from '../shared/portfolio';
 import { ProjectCard } from './ProjectCard';
 
 interface CommercialProjectsProps {
+  projects: CommercialProject[];
+  totalProjects: number;
   onOpenProjectsPage: () => void;
 }
 
-export const CommercialProjects: React.FC<CommercialProjectsProps> = ({ onOpenProjectsPage }) => {
-  // Top destaques de maior visibilidade (primeira parte)
-  const featuredList = useMemo(() => getFeaturedProjects(), []);
+export const CommercialProjects: React.FC<CommercialProjectsProps> = ({ projects, totalProjects, onOpenProjectsPage }) => {
+  const featuredList = useMemo(() => projects, [projects]);
 
   return (
-    <section id="projetos" className="py-14 sm:py-20 relative bg-zinc-50/70 border-b border-zinc-200">
+    <section id="projetos" className="scroll-mt-24 py-14 sm:py-20 relative bg-zinc-50/70 border-b border-zinc-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* PRIMEIRA PARTE: DESTAQUES DE ALTO IMPACTO */}
@@ -45,7 +43,7 @@ export const CommercialProjects: React.FC<CommercialProjectsProps> = ({ onOpenPr
         <div className="mt-10 sm:mt-12 p-6 sm:p-8 rounded-2xl bg-white border border-zinc-200 shadow-2xs text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-700 text-xs font-mono">
             <Layers className="w-3.5 h-3.5 text-zinc-600" />
-            <span>{commercialProjects.length} Projetos Comerciais no Portfólio</span>
+            <span>{totalProjects} Projetos Comerciais no Portfólio</span>
           </div>
 
           <h3 className="text-xl sm:text-2xl font-bold text-zinc-950">

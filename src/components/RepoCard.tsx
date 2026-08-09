@@ -1,6 +1,6 @@
 import React from 'react';
 import { Code, ExternalLink, BookOpen } from 'lucide-react';
-import type { Repository } from '../data/repositories';
+import type { Repository } from '../shared/portfolio';
 
 interface RepoCardProps {
   repo: Repository;

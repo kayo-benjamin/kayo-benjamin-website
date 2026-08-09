@@ -1,26 +1,11 @@
+import type { CommercialCategory, CommercialProject } from '../shared/portfolio.js';
+
 /**
  * Domain Layer: Commercial Projects Data & Business Selectors
  * 
  * Contratos de dados e seletores de regras de negócio para projetos comerciais
  * entregues em produção para pequenos e médios negócios.
  */
-
-export type CommercialCategory = 'Clínica & Saúde' | 'Estética & Beleza' | 'Gastronomia';
-export type ProjectLiveStatus = 'Ao Vivo' | 'Em Produção' | 'Homologação';
-
-export interface CommercialProject {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: CommercialCategory;
-  description: string;
-  impact: string;
-  stack: string[];
-  url: string;
-  liveStatus: ProjectLiveStatus;
-  featured?: boolean;
-  highlights: string[];
-}
 
 export const commercialProjects: CommercialProject[] = [
   {

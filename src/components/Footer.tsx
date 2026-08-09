@@ -1,11 +1,12 @@
 import React from 'react';
-import { contactInfo } from '../data/repositories';
+import type { Profile } from '../shared/portfolio';
 
 interface FooterProps {
+  profile: Profile;
   onOpenPrivacy: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
+export const Footer: React.FC<FooterProps> = ({ profile, onOpenPrivacy }) => {
   const currentYear = new Date().getFullYear();
 
   return (
@@ -13,10 +14,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenPrivacy }) => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex flex-col items-center md:items-start gap-0.5 text-center md:text-left">
           <div className="text-zinc-900 font-bold text-sm">
-            {contactInfo.name}
+            {profile.name}
           </div>
           <p className="text-zinc-500 text-xs">
-            {contactInfo.role} · {contactInfo.location}
+            {profile.role} · {profile.location}
           </p>
         </div>
 
