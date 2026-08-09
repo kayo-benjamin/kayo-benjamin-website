@@ -1,4 +1,4 @@
-import type { ApiHandler, ApiRequest } from '../../src/server/http/types';
+import type { ApiHandler, ApiRequest } from '../../src/server/http/types.js';
 
 interface VercelResponse {
   status: (code: number) => VercelResponse;
