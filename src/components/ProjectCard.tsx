@@ -1,6 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Layers, ArrowUpRight } from 'lucide-react';
-import type { CommercialProject } from '../data/commercialProjects';
+import type { CommercialProject } from '../shared/portfolio';
 
 interface ProjectCardProps {
   project: CommercialProject;
