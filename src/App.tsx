@@ -8,6 +8,7 @@ import { TechFoundations } from './components/TechFoundations';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { CookieBanner } from './components/CookieBanner';
+import { CookiePreferencesModal } from './components/CookiePreferencesModal';
 import { PrivacyModal } from './components/PrivacyModal';
 import { usePortfolio } from './hooks/usePortfolio';
 
@@ -36,6 +37,7 @@ export function App() {
   const { data, loading, error, retry } = usePortfolio();
   const [currentPage, setCurrentPage] = useState<'home' | 'projects'>('home');
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [cookiePreferencesOpen, setCookiePreferencesOpen] = useState(false);
 
   useEffect(() => {
     const handleLocation = () => {
@@ -73,8 +75,9 @@ export function App() {
           profile={data.profile}
           onNavigateHome={navigateToHome}
         />
-        <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} />
-        <PrivacyModal profile={data.profile} isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} />
+        <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} onOpenPreferences={() => setCookiePreferencesOpen(true)} />
+        <PrivacyModal profile={data.profile} isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} onOpenCookiePreferences={() => { setPrivacyModalOpen(false); setCookiePreferencesOpen(true); }} />
+        <CookiePreferencesModal isOpen={cookiePreferencesOpen} onClose={() => setCookiePreferencesOpen(false)} />
       </div>
     );
   }
@@ -93,9 +96,10 @@ export function App() {
         <TechFoundations featuredRepositories={data.featuredRepositories} fundamentalRepositories={data.fundamentalRepositories} languages={data.languages} />
         <Contact profile={data.profile} onOpenPrivacy={() => setPrivacyModalOpen(true)} />
       </main>
-      <Footer profile={data.profile} onOpenPrivacy={() => setPrivacyModalOpen(true)} />
-      <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} />
-      <PrivacyModal profile={data.profile} isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} />
+      <Footer profile={data.profile} onOpenPrivacy={() => setPrivacyModalOpen(true)} onOpenCookiePreferences={() => setCookiePreferencesOpen(true)} />
+      <CookieBanner onOpenPrivacy={() => setPrivacyModalOpen(true)} onOpenPreferences={() => setCookiePreferencesOpen(true)} />
+      <PrivacyModal profile={data.profile} isOpen={privacyModalOpen} onClose={() => setPrivacyModalOpen(false)} onOpenCookiePreferences={() => { setPrivacyModalOpen(false); setCookiePreferencesOpen(true); }} />
+      <CookiePreferencesModal isOpen={cookiePreferencesOpen} onClose={() => setCookiePreferencesOpen(false)} />
     </div>
   );
 }
